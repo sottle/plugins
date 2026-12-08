@@ -1,0 +1,17 @@
+{
+  "name": "sottle-source-notion",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "bun build src/index.ts --target=node --format=esm --outfile dist/index.mjs",
+    "dev": "bun build src/index.ts --target=node --format=esm --watch --outfile dist/index.mjs",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@sottle/plugin-sdk": "file:../../../plugin-sdk",
+    "@types/bun": "latest",
+    "typescript": "^5.8.0"
+  }
+}

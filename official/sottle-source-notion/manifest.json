@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "sottle.notion",
+  "sourceType": "notion",
+  "name": "Notion",
+  "shortBadge": "NT",
+  "version": "0.1.0",
+  "description": "Sync shared Notion pages and database entries as clean Markdown with incremental cursor.",
+  "author": "Sottle",
+  "homepage": "https://github.com/majo-dev/sottle",
+  "icon": {
+    "sfSymbol": "square.text.square"
+  },
+  "runtime": {
+    "entry": "dist/index.mjs",
+    "minNodeVersion": "20"
+  },
+  "capabilities": {
+    "discoverable": true,
+    "pairable": true,
+    "contentFormat": "markdown",
+    "curationLens": "note",
+    "supportsIncremental": true,
+    "supportsResolve": false,
+    "supportsDelete": false
+  },
+  "permissions": {
+    "filesystem": [],
+    "network": ["api.notion.com"]
+  },
+  "configSchema": [
+    {
+      "key": "notionToken",
+      "label": "Integration Token",
+      "type": "secret",
+      "required": true,
+      "placeholder": "ntn_... or secret_...",
+      "help": "Create an Internal Integration at notion.so/profile/integrations, then share target pages/databases via ••• → Connections."
+    },
+    {
+      "key": "parentIds",
+      "label": "Filter Database / Page IDs",
+      "type": "string",
+      "placeholder": "Optional comma-separated IDs (blank = all shared pages)",
+      "help": "Restrict sync to specific Notion databases or parent pages."
+    },
+    {
+      "key": "maxPages",
+      "label": "Max Pages Per Sync",
+      "type": "string",
+      "default": "150",
+      "help": "Cap how many updated pages to fetch per run (10–1000)."
+    }
+  ]
+}

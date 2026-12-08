@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "sottle.feishu",
+  "sourceType": "feishu",
+  "name": "Feishu / Lark",
+  "shortBadge": "FS",
+  "version": "0.1.0",
+  "description": "Sync Feishu or Lark Wiki spaces and Docx documents into Markdown with incremental sync.",
+  "author": "Sottle",
+  "homepage": "https://github.com/majo-dev/sottle",
+  "icon": {
+    "sfSymbol": "doc.richtext"
+  },
+  "runtime": {
+    "entry": "dist/index.mjs",
+    "minNodeVersion": "20"
+  },
+  "capabilities": {
+    "discoverable": true,
+    "pairable": true,
+    "contentFormat": "markdown",
+    "curationLens": "note",
+    "supportsIncremental": true,
+    "supportsResolve": false,
+    "supportsDelete": false
+  },
+  "permissions": {
+    "filesystem": [],
+    "network": ["open.feishu.cn", "open.larksuite.com"]
+  },
+  "configSchema": [
+    {
+      "key": "region",
+      "label": "Platform Region",
+      "type": "select",
+      "default": "feishu",
+      "options": [
+        { "value": "feishu", "label": "Feishu China (open.feishu.cn)" },
+        { "value": "lark", "label": "Lark International (open.larksuite.com)" }
+      ]
+    },
+    {
+      "key": "appId",
+      "label": "App ID",
+      "type": "string",
+      "required": true,
+      "placeholder": "cli_xxxxxxxxxx",
+      "help": "Create a custom app on open.feishu.cn/app or open.larksuite.com/app and enable wiki:wiki:readonly & docx:document:readonly."
+    },
+    {
+      "key": "appSecret",
+      "label": "App Secret",
+      "type": "secret",
+      "required": true,
+      "placeholder": "Enter App Secret…",
+      "help": "Stored locally with 0600 permissions. Add your app as a member/collaborator of the Wiki Spaces or documents you want to sync."
+    },
+    {
+      "key": "spaceIds",
+      "label": "Wiki Space IDs",
+      "type": "string",
+      "placeholder": "Optional comma-separated space IDs (blank = all accessible Wiki spaces)",
+      "help": "Restrict sync to specific Wiki spaces."
+    },
+    {
+      "key": "documentUrls",
+      "label": "Specific Doc / Wiki Links",
+      "type": "string",
+      "placeholder": "Optional comma-separated /docx/... or /wiki/... URLs or tokens",
+      "help": "Use this to sync standalone Feishu/Lark documents or specific Wiki subtrees."
+    },
+    {
+      "key": "maxDocs",
+      "label": "Max Docs Per Sync",
+      "type": "string",
+      "default": "150",
+      "help": "Cap how many updated documents to fetch per run (10–1000)."
+    }
+  ]
+}
