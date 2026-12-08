@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  official-plugins:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: Test and build official Notion plugin
+        working-directory: official/sottle-source-notion
+        run: |
+          bun install --frozen-lockfile
+          bun run typecheck
+          bun run build
+          bun test
+      - name: Test and build official Feishu plugin
+        working-directory: official/sottle-source-feishu
+        run: |
+          bun install --frozen-lockfile
+          bun run typecheck
+          bun run build
+          bun test
