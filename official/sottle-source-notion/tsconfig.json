@@ -3,14 +3,11 @@
     "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
     "strict": true,
     "noEmit": true,
     "skipLibCheck": true,
-    "types": ["bun"],
-    "baseUrl": ".",
-    "paths": {
-      "@sottle/plugin-sdk": ["../../../plugin-sdk/src/index.ts"]
-    }
+    "types": ["bun"]
   },
   "include": ["src/**/*.ts", "test/**/*.ts"]
 }

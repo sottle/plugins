@@ -1,6 +1,7 @@
 import type {
   NormalizedItem,
   PluginFailFn,
+  PluginMetadataField,
   SottleSourcePlugin,
 } from "@sottle/plugin-sdk";
 import {
@@ -254,7 +255,7 @@ const plugin: SottleSourcePlugin<NotionConfig, NotionSecrets> = {
       }
 
       const description = extractFirstSummary(markdown);
-      const fields = [{ label: "Type", value: page.parent?.database_id ? "Database Page" : "Page" }];
+      const fields: PluginMetadataField[] = [{ label: "Type", value: page.parent?.database_id ? "Database Page" : "Page" }];
       if (refUrl) {
         fields.push({ label: "Reference", value: refUrl, url: refUrl });
       }

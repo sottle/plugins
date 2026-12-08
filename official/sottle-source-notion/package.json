@@ -10,7 +10,7 @@
     "test": "bun test"
   },
   "devDependencies": {
-    "@sottle/plugin-sdk": "file:../../../plugin-sdk",
+    "@sottle/plugin-sdk": "^0.1.0",
     "@types/bun": "latest",
     "typescript": "^5.8.0"
   }
