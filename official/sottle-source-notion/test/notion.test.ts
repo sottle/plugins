@@ -37,7 +37,7 @@ describe("sottle-source-notion markdown converter", () => {
             { plain_text: "Use " },
             { plain_text: "NDJSON", annotations: { code: true } },
             { plain_text: " over " },
-            { plain_text: "stdio", annotations: { bold: true }, href: "https://majo.dev" },
+            { plain_text: "stdio", annotations: { bold: true }, href: "https://sottle.mageek.build" },
             { plain_text: "." },
           ],
         },
@@ -72,7 +72,7 @@ describe("sottle-source-notion markdown converter", () => {
 
     const md = blocksToMarkdown(blocks);
     expect(md).toContain("# Architecture");
-    expect(md).toContain("Use `NDJSON` over [**stdio**](https://majo.dev).");
+    expect(md).toContain("Use `NDJSON` over [**stdio**](https://sottle.mageek.build).");
     expect(md).toContain("- [x] Ship Obsidian plugin");
     expect(md).toContain("```swift\nstruct Plugin {}\n```");
     expect(md).toContain("| Plugin | Mode |\n| --- | --- |\n| Notion | API |");

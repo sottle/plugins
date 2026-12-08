@@ -32,7 +32,7 @@ describe("sottle-source-feishu converter & link parser", () => {
         text: {
           elements: [
             { text_run: { content: "Adopt " } },
-            { text_run: { content: "Sottle", text_element_style: { bold: true, link: { url: "https%3A%2F%2Fmajo.dev" } } } },
+            { text_run: { content: "Sottle", text_element_style: { bold: true, link: { url: "https%3A%2F%2Fsottle.mageek.build" } } } },
             { text_run: { content: " with " } },
             { text_run: { content: "plugin-runner.mjs", text_element_style: { inline_code: true } } },
             { text_run: { content: "." } },
@@ -77,7 +77,7 @@ describe("sottle-source-feishu converter & link parser", () => {
 
     const md = feishuBlocksToMarkdown(blocks);
     expect(md).toContain("# Q4 Architecture");
-    expect(md).toContain("Adopt [**Sottle**](https://majo.dev) with `plugin-runner.mjs`.");
+    expect(md).toContain("Adopt [**Sottle**](https://sottle.mageek.build) with `plugin-runner.mjs`.");
     expect(md).toContain("- [x] Ship Feishu Wiki sync");
     expect(md).toContain("```typescript\nexport default plugin;\n```");
     expect(md).toContain("> Secrets live in macOS Keychain.");
