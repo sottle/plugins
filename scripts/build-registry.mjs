@@ -50,8 +50,7 @@ if (fs.existsSync(OFFICIAL_DIR)) {
     if (!fs.existsSync(manifestPath)) continue;
 
     const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
-    const archiveName = `${manifest.id}-${manifest.version}.tar.gz`;
-    const archivePath = path.join(ARCHIVES_DIR, archiveName);
+    const tempArchivePath = path.join(ARCHIVES_DIR, `${manifest.id}-${manifest.version}.tmp.tar.gz`);
 
     // Stage only runtime files (manifest.json + built entry + optional icon file)
     const stageDir = fs.mkdtempSync(path.join(DIST_DIR, ".stage-"));
@@ -73,12 +72,16 @@ if (fs.existsSync(OFFICIAL_DIR)) {
         }
       }
 
-      execFileSync("tar", ["-czf", archivePath, "-C", stageDir, "."], { stdio: "inherit" });
+      execFileSync("tar", ["-czf", tempArchivePath, "-C", stageDir, "."], { stdio: "inherit" });
     } finally {
       fs.rmSync(stageDir, { recursive: true, force: true });
     }
 
-    const sha256 = sha256File(archivePath);
+    // Content-addressed archive filename prevents CDN/proxy cache skew against SHA-256 verification.
+    const sha256 = sha256File(tempArchivePath);
+    const archiveName = `${manifest.id}-${manifest.version}-${sha256.slice(0, 12)}.tar.gz`;
+    const archivePath = path.join(ARCHIVES_DIR, archiveName);
+    fs.renameSync(tempArchivePath, archivePath);
     const byteSize = fs.statSync(archivePath).size;
 
     plugins.push({
