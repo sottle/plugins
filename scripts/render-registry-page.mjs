@@ -632,9 +632,22 @@ export function renderRegistryPageHTML(registry) {
       opacity: 0;
       transform: translateY(8px);
       pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      max-width: calc(100vw - 32px);
       transition: opacity 150ms var(--ease), transform 150ms var(--ease);
     }
-    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .toast-sep { color: var(--text-muted); }
+    .toast a {
+      color: var(--text-secondary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-weight: 500;
+    }
+    .toast a:hover { color: var(--text-primary); }
 
     @media (max-width: 780px) {
       .plugin-grid { grid-template-columns: 1fr; }
@@ -764,12 +777,16 @@ export function renderRegistryPageHTML(registry) {
 
       const $ = (id) => document.getElementById(id);
       let toastTimer = null;
-      function toast(msg) {
+      function toast(msg, html, durationMs = 2000) {
         const el = $("toast");
-        el.textContent = msg;
+        if (html) {
+          el.innerHTML = html;
+        } else {
+          el.textContent = msg;
+        }
         el.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+        toastTimer = setTimeout(() => el.classList.remove("show"), durationMs);
       }
 
       async function copyText(text, label) {
@@ -921,7 +938,7 @@ export function renderRegistryPageHTML(registry) {
                 </button>
                 <div class="card-actions">
                   \${p.homepage ? '<a class="btn sm" href="' + esc(p.homepage) + '" target="_blank" rel="noopener">Source ↗</a>' : ""}
-                  <a class="btn sm prominent" href="\${esc(p.downloadUrl)}">Download</a>
+                  <a class="btn sm prominent" href="sottle://plugins/install?id=\${encodeURIComponent(p.id)}" data-install-name="\${esc(p.name)}" data-download-url="\${esc(p.downloadUrl)}">Install</a>
                 </div>
               </div>
             </article>
@@ -958,6 +975,20 @@ export function renderRegistryPageHTML(registry) {
         const copyBtn = e.target.closest("[data-copy]");
         if (copyBtn) {
           copyText(copyBtn.dataset.copy, copyBtn.dataset.label || "Copied");
+          return;
+        }
+        const installBtn = e.target.closest("[data-install-name]");
+        if (installBtn) {
+          const name = installBtn.dataset.installName || "plugin";
+          const dl = installBtn.dataset.downloadUrl || "";
+          toast(
+            "",
+            '<span>Opening Sottle to install <strong>' + esc(name) + '</strong>…</span>' +
+            '<span class="toast-sep">·</span>' +
+            '<a href="https://sottle.mageek.build/#download" target="_blank" rel="noopener">Get Sottle ↗</a>' +
+            (dl ? '<span class="toast-sep">·</span><a href="' + esc(dl) + '">.tar.gz</a>' : ""),
+            6500
+          );
         }
       });
 
