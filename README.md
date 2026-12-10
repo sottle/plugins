@@ -2,7 +2,8 @@
 
 Official reference source plugins and the static, SHA-256-verified community plugin registry for **Sottle**.
 
-- **Live Registry JSON**: `https://sottle.github.io/plugins/registry.json`
+- **Plugin Registry Showcase**: `https://sottle.mageek.build/plugins/`
+- **Live Registry JSON**: `https://sottle.mageek.build/plugins/registry.json`
 - **Plugin Developer Guide**: [`sottle/plugin-sdk/docs/plugin-developer-guide.md`](https://github.com/sottle/plugin-sdk/blob/main/docs/plugin-developer-guide.md)
 
 ## Structure & Trust Boundaries

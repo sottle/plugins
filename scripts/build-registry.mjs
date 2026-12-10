@@ -10,7 +10,7 @@ const OFFICIAL_DIR = path.join(ROOT, "official");
 const COMMUNITY_DIR = path.join(ROOT, "registry", "plugins");
 const DIST_DIR = path.join(ROOT, "dist");
 const ARCHIVES_DIR = path.join(DIST_DIR, "archives");
-const BASE_URL = (process.env.SOTTLE_REGISTRY_BASE_URL || "https://sottle.github.io/plugins").replace(/\/+$/, "");
+const BASE_URL = (process.env.SOTTLE_REGISTRY_BASE_URL || "https://sottle.mageek.build/plugins").replace(/\/+$/, "");
 
 // Always run schema & integrity validation first
 execFileSync(process.execPath, [path.join(import.meta.dirname, "validate-plugins.mjs")], {

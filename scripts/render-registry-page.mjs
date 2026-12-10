@@ -1,5 +1,5 @@
 /**
- * Renders the static GitHub Pages showcase (`dist/index.html`) for https://sottle.github.io/plugins/
+ * Renders the static Registry showcase (`dist/index.html`) for https://sottle.mageek.build/plugins/
  * in Sottle's monochrome anodized obsidian/silver + signal-only emerald design language.
  */
 export function renderRegistryPageHTML(registry) {

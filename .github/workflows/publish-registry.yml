@@ -31,7 +31,7 @@ jobs:
 
       - name: Generate dist/registry.json and verified tarballs
         env:
-          SOTTLE_REGISTRY_BASE_URL: https://sottle.github.io/plugins
+          SOTTLE_REGISTRY_BASE_URL: https://sottle.mageek.build/plugins
         run: node scripts/build-registry.mjs
 
       - name: Upload GitHub Pages artifact
