@@ -7,7 +7,7 @@
   "version": "0.1.0",
   "description": "Sync Feishu or Lark Wiki spaces and Docx documents into Markdown with incremental sync.",
   "author": "Sottle",
-  "homepage": "https://github.com/majo-dev/sottle",
+  "homepage": "https://github.com/sottle/plugins/tree/main/official/sottle-source-feishu",
   "icon": {
     "sfSymbol": "doc.richtext"
   },

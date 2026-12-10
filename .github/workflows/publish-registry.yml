@@ -1,0 +1,51 @@
+name: Publish Plugin Registry to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Build official plugins
+        run: |
+          for dir in official/*; do
+            if [ -f "$dir/package.json" ]; then
+              (cd "$dir" && bun install --frozen-lockfile && bun run typecheck && bun run build && bun test)
+            fi
+          done
+
+      - name: Generate dist/registry.json and verified tarballs
+        env:
+          SOTTLE_REGISTRY_BASE_URL: https://sottle.github.io/plugins
+        run: node scripts/build-registry.mjs
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

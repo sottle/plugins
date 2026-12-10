@@ -7,7 +7,7 @@
   "version": "0.1.0",
   "description": "Sync shared Notion pages and database entries as clean Markdown with incremental cursor.",
   "author": "Sottle",
-  "homepage": "https://github.com/majo-dev/sottle",
+  "homepage": "https://github.com/sottle/plugins/tree/main/official/sottle-source-notion",
   "icon": {
     "sfSymbol": "square.text.square"
   },
