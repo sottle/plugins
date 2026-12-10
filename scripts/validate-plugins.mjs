@@ -56,6 +56,9 @@ if (fs.existsSync(OFFICIAL_DIR)) {
     }
     const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
     validateManifestCommon(manifest, `official/${dirent.name}/manifest.json`);
+    if (typeof manifest.id === "string") {
+      assert(manifest.id.startsWith("sottle."), `official/${dirent.name}: official plugin id "${manifest.id}" must start with "sottle."`);
+    }
 
     const entry = manifest?.runtime?.entry;
     assert(typeof entry === "string" && entry.length > 0, `official/${dirent.name}: missing runtime.entry`);
@@ -75,6 +78,13 @@ if (fs.existsSync(COMMUNITY_DIR)) {
     const entry = JSON.parse(fs.readFileSync(filePath, "utf8"));
     const label = `registry/plugins/${file}`;
     validateManifestCommon(entry, label);
+    if (typeof entry.id === "string") {
+      assert(!entry.id.toLowerCase().startsWith("sottle."), `${label}: community plugin id "${entry.id}" cannot use the reserved "sottle." namespace`);
+      assert(file === `${entry.id}.json`, `${label}: filename must match plugin id ("${entry.id}.json")`);
+    }
+    if (typeof entry.author === "string") {
+      assert(entry.author.trim().toLowerCase() !== "sottle", `${label}: community plugin author cannot be "Sottle"`);
+    }
     assert(typeof entry.downloadUrl === "string" && entry.downloadUrl.startsWith("https://"), `${label}: downloadUrl must be an https:// URL`);
     assert(typeof entry.sha256 === "string" && SHA256_RE.test(entry.sha256), `${label}: sha256 must be a 64-character hex digest`);
     if (entry.homepage) {
