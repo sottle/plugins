@@ -3,6 +3,7 @@ import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { renderRegistryPageHTML } from "./render-registry-page.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const OFFICIAL_DIR = path.join(ROOT, "official");
@@ -135,40 +136,7 @@ const registry = {
 };
 
 fs.writeFileSync(path.join(DIST_DIR, "registry.json"), JSON.stringify(registry, null, 2) + "\n");
-
-// Clean static index page for GitHub Pages root
-const rows = plugins
-  .map(
-    (p) =>
-      `<li><strong>${p.name}</strong> (<code>${p.id}</code> · v${p.version}) — ${p.description}</li>`
-  )
-  .join("\n      ");
-
-fs.writeFileSync(
-  path.join(DIST_DIR, "index.html"),
-  `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sottle Plugin Registry</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #0d0e11; color: #eceef2; max-width: 720px; margin: 48px auto; padding: 0 20px; line-height: 1.6; }
-    code { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.9em; background: rgba(255,255,255,0.06); padding: 2px 6px; border-radius: 4px; }
-    a { color: #32d74b; }
-    li { margin-bottom: 10px; }
-  </style>
-</head>
-<body>
-  <h1>Sottle Plugin Registry</h1>
-  <p>Machine-readable index: <a href="./registry.json"><code>registry.json</code></a> (${plugins.length} plugins)</p>
-  <ul>
-      ${rows}
-  </ul>
-</body>
-</html>
-`
-);
+fs.writeFileSync(path.join(DIST_DIR, "index.html"), renderRegistryPageHTML(registry));
 
 console.log(`Built dist/registry.json with ${plugins.length} plugin(s):`);
 for (const p of plugins) {
