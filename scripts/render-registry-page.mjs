@@ -1,5 +1,5 @@
 /**
- * Renders the static Registry showcase (`dist/index.html`) for https://sottle.mageek.build/plugins/
+ * Renders the static Registry showcase (`dist/index.html`) for https://sottle.app/plugins/
  * in Sottle's monochrome anodized obsidian/silver + signal-only emerald design language.
  */
 export function renderRegistryPageHTML(registry) {
@@ -90,7 +90,7 @@ export function renderRegistryPageHTML(registry) {
       transition: background 180ms var(--ease), color 180ms var(--ease);
     }
 
-    /* Subtle top chamber atmosphere matching sottle.mageek.build */
+    /* Subtle top chamber atmosphere matching sottle.app */
     .ambient-bg {
       position: fixed;
       inset: 0;
@@ -667,7 +667,7 @@ export function renderRegistryPageHTML(registry) {
   <header class="site-nav">
     <div class="container nav-inner">
       <div class="brand-group">
-        <a class="brand-link" href="https://sottle.mageek.build">
+        <a class="brand-link" href="https://sottle.app">
           <span class="brand-icon" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 64 64" fill="none">
               <path d="M25.5 22 V26.5 L15 38 V49.5 A7 7 0 0 0 22 56.5 H42 A7 7 0 0 0 49 49.5 V38 L38.5 26.5 V22" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
@@ -692,7 +692,7 @@ export function renderRegistryPageHTML(registry) {
           <button type="button" data-theme-btn="dark" class="active" title="Dark Mode">Dark</button>
           <button type="button" data-theme-btn="light" title="Light Mode">Light</button>
         </div>
-        <a class="btn sm prominent" href="https://sottle.mageek.build/download">Download Sottle</a>
+        <a class="btn sm prominent" href="https://sottle.app/download">Download Sottle</a>
       </div>
     </div>
   </header>
@@ -753,7 +753,7 @@ export function renderRegistryPageHTML(registry) {
     <footer class="site-footer">
       <span>Sottle · Local-first living memory for macOS &amp; every coding agent.</span>
       <div class="footer-links">
-        <a href="https://sottle.mageek.build">Website</a>
+        <a href="https://sottle.app">Website</a>
         <a href="./registry.json">registry.json</a>
         <a href="https://github.com/sottle/plugins" target="_blank" rel="noopener">sottle/plugins</a>
         <a href="https://github.com/sottle/plugin-sdk" target="_blank" rel="noopener">@sottle/plugin-sdk</a>
@@ -985,7 +985,7 @@ export function renderRegistryPageHTML(registry) {
             "",
             '<span>Opening Sottle to install <strong>' + esc(name) + '</strong>…</span>' +
             '<span class="toast-sep">·</span>' +
-            '<a href="https://sottle.mageek.build/#download" target="_blank" rel="noopener">Get Sottle ↗</a>' +
+            '<a href="https://sottle.app/#download" target="_blank" rel="noopener">Get Sottle ↗</a>' +
             (dl ? '<span class="toast-sep">·</span><a href="' + esc(dl) + '">.tar.gz</a>' : ""),
             6500
           );
