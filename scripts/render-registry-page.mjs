@@ -687,7 +687,7 @@ export function renderRegistryPageHTML(registry) {
 
       <div class="nav-actions">
         <a class="btn sm nav-hide-sm mono" href="./registry.json">registry.json</a>
-        <a class="btn sm nav-hide-sm" href="https://github.com/sottle/plugin-sdk/blob/main/docs/plugin-developer-guide.md" target="_blank" rel="noopener">Developer Guide</a>
+        <a class="btn sm nav-hide-sm" href="https://sottle.app/docs?doc=plugin-sdk">Developer Guide</a>
         <div class="segmented" role="group" aria-label="Theme">
           <button type="button" data-theme-btn="dark" class="active" title="Dark Mode">Dark</button>
           <button type="button" data-theme-btn="light" title="Light Mode">Light</button>
@@ -745,7 +745,7 @@ export function renderRegistryPageHTML(registry) {
         <p>Write a single stateless TypeScript module with <span class="mono">@sottle/plugin-sdk</span>, test live via <strong>Load Local Folder…</strong>, and submit a PR to <span class="mono">sottle/plugins</span>.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <a class="btn" href="https://github.com/sottle/plugin-sdk/blob/main/docs/plugin-developer-guide.md" target="_blank" rel="noopener">Read Developer Guide</a>
+        <a class="btn" href="https://sottle.app/docs?doc=plugin-sdk">Read Developer Guide</a>
         <a class="btn prominent" href="https://github.com/sottle/plugins" target="_blank" rel="noopener">Submit Plugin PR ↗</a>
       </div>
     </section>
