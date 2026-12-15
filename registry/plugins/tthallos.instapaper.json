@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "tthallos.instapaper",
+  "sourceType": "instapaper",
+  "name": "Instapaper",
+  "shortBadge": "IP",
+  "version": "0.1.0",
+  "description": "Sync Instapaper saved, liked, and archived articles via private RSS feeds with clean Markdown extraction.",
+  "author": "tthallos",
+  "homepage": "https://github.com/tthallos/sottle-source-instapaper",
+  "category": "bookmarks",
+  "icon": {
+    "sfSymbol": "newspaper"
+  },
+  "permissions": {
+    "filesystem": [],
+    "network": ["www.instapaper.com", "instapaper.com"]
+  },
+  "minNodeVersion": "20",
+  "downloadUrl": "https://github.com/tthallos/sottle-source-instapaper/releases/download/v0.1.0/sottle-source-instapaper-0.1.0.tar.gz",
+  "sha256": "f19fb0187d7cb84fc207be19cf93cb48f247c6c2aed754fc2e3827ed0249b026",
+  "byteSize": 5984
+}
