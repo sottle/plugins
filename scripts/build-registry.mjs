@@ -72,7 +72,35 @@ if (fs.existsSync(OFFICIAL_DIR)) {
         }
       }
 
-      execFileSync("tar", ["-czf", tempArchivePath, "-C", stageDir, "."], { stdio: "inherit" });
+      // Clamp file mtimes & strip gzip header timestamps (`gzip -n`) so identical plugin
+      // contents always produce bit-for-bit identical tarballs and SHA-256 digests.
+      const fixedTime = new Date("2025-01-01T00:00:00Z");
+      function normalizeTimes(dir) {
+        for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+          const full = path.join(dir, entry.name);
+          if (entry.isDirectory()) normalizeTimes(full);
+          fs.utimesSync(full, fixedTime, fixedTime);
+        }
+        fs.utimesSync(dir, fixedTime, fixedTime);
+      }
+      normalizeTimes(stageDir);
+
+      const stagedFiles = [];
+      function walkRel(dir, prefix = "") {
+        for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+          const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+          const full = path.join(dir, entry.name);
+          if (entry.isDirectory()) walkRel(full, rel);
+          else stagedFiles.push(rel);
+        }
+      }
+      walkRel(stageDir);
+
+      const tarBuf = execFileSync("tar", ["-cf", "-", "-C", stageDir, ...stagedFiles], {
+        env: { ...process.env, COPYFILE_DISABLE: "1" }
+      });
+      const gzBuf = execFileSync("gzip", ["-n", "-9"], { input: tarBuf });
+      fs.writeFileSync(tempArchivePath, gzBuf);
     } finally {
       fs.rmSync(stageDir, { recursive: true, force: true });
     }
