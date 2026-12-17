@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "tthallos.flomo",
+  "sourceType": "flomo",
+  "name": "flomo",
+  "shortBadge": "FL",
+  "version": "0.1.0",
+  "description": "Sync flomo (浮墨笔记) memos, tags, and attachments via Web API incremental sync or offline HTML/ZIP exports.",
+  "author": "tthallos",
+  "homepage": "https://github.com/tthallos/sottle-source-flomo",
+  "category": "notes",
+  "icon": {
+    "sfSymbol": "bubble.left.and.text.bubble.right"
+  },
+  "permissions": {
+    "filesystem": ["read"],
+    "network": ["flomoapp.com", "v.flomoapp.com"]
+  },
+  "minNodeVersion": "20",
+  "downloadUrl": "https://github.com/tthallos/sottle-source-flomo/releases/download/v0.1.0/sottle-source-flomo-0.1.0.tar.gz",
+  "sha256": "1e8f09d63d0ff278fcf4be363236da8074e6aa39b19e2aa8c43a8c0180b53c21",
+  "byteSize": 10677
+}
