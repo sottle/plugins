@@ -6,7 +6,7 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const OFFICIAL_DIR = path.join(ROOT, "official");
 const COMMUNITY_DIR = path.join(ROOT, "registry", "plugins");
 
-const RESERVED_SOURCE_TYPES = new Set(["github", "obsidian", "x", "rss", "arxiv", "session"]);
+const RESERVED_SOURCE_TYPES = new Set(["github", "obsidian", "bookmark", "x", "rss", "arxiv", "session"]);
 const ID_RE = /^[a-z0-9][a-z0-9._-]{2,63}$/;
 const SEMVER_RE = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 const SHA256_RE = /^[0-9a-f]{64}$/i;
