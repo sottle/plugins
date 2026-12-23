@@ -60,12 +60,14 @@ if (fs.existsSync(OFFICIAL_DIR)) {
       assert(manifest.id.startsWith("sottle."), `official/${dirent.name}: official plugin id "${manifest.id}" must start with "sottle."`);
     }
 
-    const entry = manifest?.runtime?.entry;
-    assert(typeof entry === "string" && entry.length > 0, `official/${dirent.name}: missing runtime.entry`);
+    const isView = manifest?.kind === "view";
+    const entry = isView ? manifest?.view?.entry : manifest?.runtime?.entry;
+    const entryField = isView ? "view.entry" : "runtime.entry";
+    assert(typeof entry === "string" && entry.length > 0, `official/${dirent.name}: missing ${entryField}`);
     if (typeof entry === "string") {
       const entryPath = path.resolve(dir, entry);
-      assert(entryPath.startsWith(dir + path.sep), `official/${dirent.name}: runtime.entry escapes plugin folder`);
-      assert(fs.existsSync(entryPath), `official/${dirent.name}: built entry "${entry}" not found (run build first)`);
+      assert(entryPath.startsWith(dir + path.sep), `official/${dirent.name}: ${entryField} escapes plugin folder`);
+      assert(fs.existsSync(entryPath), `official/${dirent.name}: entry "${entry}" not found (run build first)`);
     }
   }
 }

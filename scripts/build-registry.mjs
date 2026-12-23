@@ -28,7 +28,8 @@ function sha256File(filePath) {
   return hash.digest("hex");
 }
 
-function inferCategory(sourceType) {
+function inferCategory(sourceType, kind) {
+  if (kind === "view") return "views";
   if (["notion", "feishu", "obsidian", "flomo"].includes(sourceType)) return "notes";
   if (["raindrop", "instapaper", "readwise", "arena"].includes(sourceType)) return "bookmarks";
   if (["zotero", "arxiv"].includes(sourceType)) return "research";
@@ -57,7 +58,8 @@ if (fs.existsSync(OFFICIAL_DIR)) {
     try {
       fs.copyFileSync(manifestPath, path.join(stageDir, "manifest.json"));
 
-      const entryRel = manifest.runtime.entry;
+      const isView = manifest.kind === "view";
+      const entryRel = isView ? manifest.view.entry : manifest.runtime.entry;
       const entrySrc = path.join(pluginDir, entryRel);
       const entryDst = path.join(stageDir, entryRel);
       fs.mkdirSync(path.dirname(entryDst), { recursive: true });
@@ -114,6 +116,7 @@ if (fs.existsSync(OFFICIAL_DIR)) {
 
     plugins.push({
       id: manifest.id,
+      kind: manifest.kind || "source",
       sourceType: manifest.sourceType,
       name: manifest.name,
       shortBadge: manifest.shortBadge,
@@ -122,10 +125,10 @@ if (fs.existsSync(OFFICIAL_DIR)) {
       author: manifest.author,
       homepage: manifest.homepage || "https://github.com/sottle/plugins",
       official: true,
-      category: inferCategory(manifest.sourceType),
+      category: inferCategory(manifest.sourceType, manifest.kind),
       icon: manifest.icon || { sfSymbol: "puzzlepiece.extension" },
       permissions: manifest.permissions || { filesystem: [], network: [] },
-      minNodeVersion: manifest.runtime?.minNodeVersion || "20",
+      minNodeVersion: manifest.runtime?.minNodeVersion || (manifest.kind === "view" ? null : "20"),
       downloadUrl: `${BASE_URL}/archives/${archiveName}`,
       sha256,
       byteSize
@@ -140,6 +143,7 @@ if (fs.existsSync(COMMUNITY_DIR)) {
     const raw = JSON.parse(fs.readFileSync(path.join(COMMUNITY_DIR, file), "utf8"));
     plugins.push({
       id: raw.id,
+      kind: raw.kind || "source",
       sourceType: raw.sourceType,
       name: raw.name,
       shortBadge: raw.shortBadge,
@@ -148,10 +152,10 @@ if (fs.existsSync(COMMUNITY_DIR)) {
       author: raw.author,
       homepage: raw.homepage || "https://github.com/sottle/plugins",
       official: false,
-      category: raw.category || inferCategory(raw.sourceType),
+      category: raw.category || inferCategory(raw.sourceType, raw.kind),
       icon: raw.icon || { sfSymbol: "puzzlepiece.extension" },
       permissions: raw.permissions || { filesystem: [], network: [] },
-      minNodeVersion: raw.minNodeVersion || "20",
+      minNodeVersion: raw.minNodeVersion || (raw.kind === "view" ? null : "20"),
       downloadUrl: raw.downloadUrl,
       sha256: raw.sha256.toLowerCase(),
       byteSize: Number(raw.byteSize || 0)

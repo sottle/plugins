@@ -829,6 +829,9 @@ export function renderRegistryPageHTML(registry) {
         if (st === "eagle") {
           return '<svg width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="16" height="14" rx="2.5"/><circle cx="8" cy="9" r="1.4" fill="currentColor" stroke="none"/><path d="M4.5 16l4.2-4.2 3 2.8 2.8-3 3 4.4"/></svg>';
         }
+        if (p.kind === "view" || st === "view.wrapped") {
+          return '<svg width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.7 4.7L17.4 9.4l-4.7 1.7L11 15.8l-1.7-4.7-4.7-1.7 4.7-1.7Z" fill="currentColor" fill-opacity="0.12"/><path d="M16.8 14.8l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z"/></svg>';
+        }
         return '<svg width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v4M13 3v4M6 7h10v4a5 5 0 0 1-10 0V7zM11 16v3"/></svg>';
       }
 

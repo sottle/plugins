@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "kind": "view",
+  "id": "sottle.wrapped",
+  "sourceType": "view.wrapped",
+  "name": "Sottle Wrapped",
+  "shortBadge": "WRAP",
+  "version": "1.0.0",
+  "description": "Editorial year-in-review dashboard of your local stars, bookmarks, memories, curiosity drift, and collector archetype.",
+  "author": "Sottle",
+  "homepage": "https://sottle.app",
+  "icon": {
+    "sfSymbol": "sparkles.rectangle.stack"
+  },
+  "view": {
+    "entry": "index.html",
+    "scopes": [
+      "stats",
+      "items",
+      "topics",
+      "boards",
+      "memories",
+      "pulse",
+      "ai"
+    ],
+    "openMode": "browser",
+    "subtitle": "Annual Knowledge Wrapped"
+  },
+  "permissions": {
+    "filesystem": [],
+    "network": []
+  },
+  "configSchema": []
+}
