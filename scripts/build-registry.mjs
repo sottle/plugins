@@ -30,6 +30,7 @@ function sha256File(filePath) {
 
 function inferCategory(sourceType, kind) {
   if (kind === "view") return "views";
+  if (kind === "capture") return "capture";
   if (["notion", "feishu", "obsidian", "flomo"].includes(sourceType)) return "notes";
   if (["raindrop", "instapaper", "readwise", "arena"].includes(sourceType)) return "bookmarks";
   if (["zotero", "arxiv"].includes(sourceType)) return "research";
@@ -59,7 +60,8 @@ if (fs.existsSync(OFFICIAL_DIR)) {
       fs.copyFileSync(manifestPath, path.join(stageDir, "manifest.json"));
 
       const isView = manifest.kind === "view";
-      const entryRel = isView ? manifest.view.entry : manifest.runtime.entry;
+      const isCapture = manifest.kind === "capture";
+      const entryRel = isView ? manifest.view.entry : isCapture ? manifest.capture.entry : manifest.runtime.entry;
       const entrySrc = path.join(pluginDir, entryRel);
       const entryDst = path.join(stageDir, entryRel);
       fs.mkdirSync(path.dirname(entryDst), { recursive: true });
@@ -128,7 +130,7 @@ if (fs.existsSync(OFFICIAL_DIR)) {
       category: inferCategory(manifest.sourceType, manifest.kind),
       icon: manifest.icon || { sfSymbol: "puzzlepiece.extension" },
       permissions: manifest.permissions || { filesystem: [], network: [] },
-      minNodeVersion: manifest.runtime?.minNodeVersion || (manifest.kind === "view" ? null : "20"),
+      minNodeVersion: manifest.runtime?.minNodeVersion || (manifest.kind === "view" || manifest.kind === "capture" ? null : "20"),
       downloadUrl: `${BASE_URL}/archives/${archiveName}`,
       sha256,
       byteSize
@@ -155,7 +157,7 @@ if (fs.existsSync(COMMUNITY_DIR)) {
       category: raw.category || inferCategory(raw.sourceType, raw.kind),
       icon: raw.icon || { sfSymbol: "puzzlepiece.extension" },
       permissions: raw.permissions || { filesystem: [], network: [] },
-      minNodeVersion: raw.minNodeVersion || (raw.kind === "view" ? null : "20"),
+      minNodeVersion: raw.minNodeVersion !== undefined ? raw.minNodeVersion : (raw.kind === "view" || raw.kind === "capture" ? null : "20"),
       downloadUrl: raw.downloadUrl,
       sha256: raw.sha256.toLowerCase(),
       byteSize: Number(raw.byteSize || 0)

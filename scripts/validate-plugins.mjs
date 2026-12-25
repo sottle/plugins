@@ -61,8 +61,9 @@ if (fs.existsSync(OFFICIAL_DIR)) {
     }
 
     const isView = manifest?.kind === "view";
-    const entry = isView ? manifest?.view?.entry : manifest?.runtime?.entry;
-    const entryField = isView ? "view.entry" : "runtime.entry";
+    const isCapture = manifest?.kind === "capture";
+    const entry = isView ? manifest?.view?.entry : isCapture ? manifest?.capture?.entry : manifest?.runtime?.entry;
+    const entryField = isView ? "view.entry" : isCapture ? "capture.entry" : "runtime.entry";
     assert(typeof entry === "string" && entry.length > 0, `official/${dirent.name}: missing ${entryField}`);
     if (typeof entry === "string") {
       const entryPath = path.resolve(dir, entry);

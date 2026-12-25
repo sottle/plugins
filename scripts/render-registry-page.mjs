@@ -829,6 +829,12 @@ export function renderRegistryPageHTML(registry) {
         if (st === "eagle") {
           return '<svg width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="16" height="14" rx="2.5"/><circle cx="8" cy="9" r="1.4" fill="currentColor" stroke="none"/><path d="M4.5 16l4.2-4.2 3 2.8 2.8-3 3 4.4"/></svg>';
         }
+        if (st === "rednote") {
+          return '<svg width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 4.2A2.2 2.2 0 0 1 6.7 2h10.8v15.5H6.7a2.2 2.2 0 0 0-2.2 2.2V4.2Z" fill="currentColor" fill-opacity="0.08"/><path d="M4.5 17.5A2.2 2.2 0 0 1 6.7 15.3h10.8"/><path d="M8.5 7h5.5M8.5 10.2h3.8"/></svg>';
+        }
+        if (p.kind === "capture") {
+          return '<svg width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><circle cx="11" cy="11" r="2.6" fill="currentColor" fill-opacity="0.16"/><path d="M11 3.5v2.2M11 16.3v2.2M3.5 11h2.2M16.3 11h2.2"/></svg>';
+        }
         if (p.kind === "view" || st === "view.wrapped") {
           return '<svg width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.7 4.7L17.4 9.4l-4.7 1.7L11 15.8l-1.7-4.7-4.7-1.7 4.7-1.7Z" fill="currentColor" fill-opacity="0.12"/><path d="M16.8 14.8l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z"/></svg>';
         }
@@ -931,7 +937,11 @@ export function renderRegistryPageHTML(registry) {
                   ? hosts.map((h) => '<span class="chip">net: ' + esc(h) + "</span>").join("")
                   : '<span class="chip">0 network hosts</span>'}
                 \${fsPaths.length ? '<span class="chip">fs: ' + esc(fsPaths.join(", ")) + "</span>" : ""}
-                <span class="chip">Node &ge; \${esc(p.minNodeVersion || "20")}</span>
+                \${p.kind === "capture"
+                  ? '<span class="chip">Capture Recipe · 0 JS</span>'
+                  : p.kind === "view"
+                    ? '<span class="chip">Browser View</span>'
+                    : '<span class="chip">Node &ge; ' + esc(p.minNodeVersion || "20") + "</span>"}
                 \${sizeStr ? '<span class="chip">' + esc(sizeStr) + "</span>" : ""}
               </div>
 
