@@ -24,7 +24,13 @@ function validateManifestCommon(m, label) {
   assert(m.schemaVersion === 1, `${label}: schemaVersion must be 1`);
   assert(typeof m.id === "string" && ID_RE.test(m.id), `${label}: invalid id "${m.id}"`);
   assert(typeof m.sourceType === "string" && m.sourceType.trim().length > 0, `${label}: missing sourceType`);
-  if (typeof m.sourceType === "string") {
+  const isOfficialXCapture =
+    m.kind === "capture" &&
+    typeof m.id === "string" &&
+    m.id.startsWith("sottle.") &&
+    typeof m.sourceType === "string" &&
+    m.sourceType.toLowerCase() === "x";
+  if (typeof m.sourceType === "string" && !isOfficialXCapture) {
     assert(!RESERVED_SOURCE_TYPES.has(m.sourceType.toLowerCase()), `${label}: sourceType "${m.sourceType}" is reserved for built-in sources`);
   }
   assert(typeof m.name === "string" && m.name.trim().length > 0, `${label}: missing name`);

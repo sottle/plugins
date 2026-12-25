@@ -1,0 +1,125 @@
+{
+  "recipeVersion": 2,
+  "site": "x",
+  "displayName": "X (Twitter)",
+  "domains": ["x.com", "twitter.com"],
+  "matchPatterns": ["https://x.com/*", "https://twitter.com/*"],
+  "ingest": {
+    "payloadFormat": "x_posts"
+  },
+  "profile": {
+    "entryUrl": "https://x.com/i/bookmarks",
+    "skipCurrentUrlUserId": true,
+    "userLinkSelector": "a[data-testid='AppTabBar_Profile_Link']",
+    "userIdRegex": "^/([A-Za-z0-9_]{1,30})$",
+    "userTextSelector": "[data-testid='SideNav_AccountSwitcher_Button']",
+    "userTextRegex": "@([A-Za-z0-9_]{1,30})"
+  },
+  "collections": [
+    {
+      "id": "bookmark",
+      "label": "Bookmark",
+      "nativeLabel": "Bookmarks",
+      "url": "https://x.com/i/bookmarks",
+      "urlMatchRegex": "/(?:i/bookmarks|i/history)(?:\\?|$)",
+      "tabTextMatches": ["bookmarks", "书签"],
+      "emptyStateTextPatterns": [
+        "save posts for later",
+        "you haven't added any bookmarks",
+        "将帖子保存到书签",
+        "没有书签"
+      ]
+    },
+    {
+      "id": "like",
+      "label": "Like",
+      "nativeLabel": "Likes",
+      "url": "https://x.com/i/history/likes",
+      "fallbackUrlTemplate": "https://x.com/{userId}/likes",
+      "urlMatchRegex": "/likes(?:\\?|$)",
+      "tabTextMatches": ["likes", "喜欢"],
+      "emptyStateTextPatterns": [
+        "you don't have any likes yet",
+        "hasn't liked any posts",
+        "你还没有任何喜欢",
+        "尚未喜欢任何帖子"
+      ]
+    }
+  ],
+  "card": {
+    "selector": "article[data-testid='tweet'], div[role='article'][data-href*='/status/'], div[role='article']:has(a[href*='/status/'])",
+    "excludeSelector": "[data-testid='placementTracking']",
+    "excludeChromeTexts": ["Promoted", "Ad", "推广", "广告"],
+    "quoteDetect": true,
+    "quoteContainerSelector": "div[role='link'], div[tabindex='0']",
+    "idHrefAttr": "data-href",
+    "urlSelector": "a[id$='-time'][href*='/status/'], a[href*='/status/']",
+    "idUrlRegex": "/([^/]+)/status/(\\d+)",
+    "authorRegexGroup": 1,
+    "idRegexGroup": 2,
+    "canonicalUrlTemplate": "https://x.com/{author}/status/{id}",
+    "authorBoxSelector": "[data-testid='User-Name'], [id$='-author']",
+    "authorSelector": "[data-testid='User-Name'] a span span, [id$='-author'] a div, [id$='-author'] a span",
+    "timeSelector": "time[datetime]",
+    "timestampStrategy": "twitter_snowflake",
+    "textSelector": "[data-testid='tweetText'], [id$='-text']",
+    "imageMode": "url",
+    "mediaImgSelector": "[data-testid='tweetPhoto'] img, img[src*='pbs.twimg.com/media/'], img[src*='pbs.twimg.com/ext_tw_video_thumb/'], img[src*='pbs.twimg.com/amplify_video_thumb/'], img[src*='pbs.twimg.com/card_img/'], [data-testid='card.wrapper'] img",
+    "excludeImgUrlPatterns": ["profile_images", "emoji", "hashflags", "abs-0.twimg.com"],
+    "upgradeImageHostContains": "pbs.twimg.com",
+    "upgradeImageQueryParams": { "name": "large" },
+    "metrics": {
+      "likes": "[data-testid='like'], [data-testid='unlike']",
+      "reposts": "[data-testid='retweet'], [data-testid='unretweet']",
+      "replies": "[data-testid='reply']"
+    }
+  },
+  "detail": {
+    "mode": "navigate",
+    "articleTriggerSelectors": [
+      "a.group\\/article-card",
+      "[data-testid='article.cover']",
+      "[data-testid='twitterArticleReadView']",
+      "a[href*='/i/article/']"
+    ],
+    "triggerSelectors": [
+      "[data-testid='tweet-text-show-more-link']"
+    ],
+    "titleSelector": "[data-testid='twitter-article-title'], main h1",
+    "richBodySelector": "[data-testid='twitterArticleRichTextView'], [data-testid='longformRichTextComponent']"
+  },
+  "riskSignals": {
+    "loginUrlPatterns": ["/i/flow/login", "/login"],
+    "blockUrlPatterns": ["/account/access", "/i/flow/consent", "/account/suspended"],
+    "loginFormSelector": "input[autocomplete='username'], input[name='text']",
+    "checkTextOutsideCardsOnly": true,
+    "chromeButtonTexts": ["retry", "try again", "重试", "再试一次"],
+    "blockTextPatterns": [
+      "rate limit exceeded",
+      "something went wrong",
+      "try reloading",
+      "temporarily limited",
+      "出错了",
+      "达到限制"
+    ]
+  },
+  "antiRisk": {
+    "requireVisibleWindow": true,
+    "initialSettleMinMs": 1800,
+    "initialSettleMaxMs": 3200,
+    "scrollDelayMinMs": 2200,
+    "scrollDelayMaxMs": 4400,
+    "scrollStepMinPx": 600,
+    "scrollStepMaxPx": 1050,
+    "readingPauseEvery": 6,
+    "readingPauseMinMs": 5500,
+    "readingPauseMaxMs": 10500,
+    "detailDelayMinMs": 4200,
+    "detailDelayMaxMs": 8800,
+    "maxItemsPerCollection": 200,
+    "maxHydrationsPerRun": 10,
+    "stopAfterConsecutiveExisting": 6,
+    "cooldownMinutes": 45,
+    "defaultAutoSyncMinutes": 0
+  }
+}

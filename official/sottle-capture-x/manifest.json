@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "kind": "capture",
+  "id": "sottle.x",
+  "sourceType": "x",
+  "name": "X (Twitter)",
+  "shortBadge": "X",
+  "version": "1.0.0",
+  "description": "Sync X (Twitter) Bookmarks, Likes, quoted posts, and full X Articles into Sottle via a declarative JSON recipe — zero remote JS and zero always-on page listeners.",
+  "author": "Sottle",
+  "homepage": "https://github.com/sottle/plugins/tree/main/official/sottle-capture-x",
+  "icon": {
+    "sfSymbol": "at"
+  },
+  "capture": {
+    "entry": "recipe.json",
+    "domains": ["x.com", "twitter.com"],
+    "matchPatterns": ["https://x.com/*", "https://twitter.com/*"],
+    "subtitle": "X Bookmarks, Likes & Articles"
+  },
+  "capabilities": {
+    "discoverable": true,
+    "pairable": true,
+    "contentFormat": "markdown",
+    "curationLens": "inspiration",
+    "supportsIncremental": true,
+    "supportsResolve": false,
+    "supportsDelete": false
+  },
+  "permissions": {
+    "filesystem": [],
+    "network": ["x.com", "twitter.com"]
+  },
+  "configSchema": []
+}
